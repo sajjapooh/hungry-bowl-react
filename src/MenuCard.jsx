@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 // การ์ดเมนู 1 ใบ รับข้อมูลผ่าน props แล้วจำยอดหัวใจของตัวเองด้วย state
-function MenuCard({ name, price, img }) {
+function MenuCard({ name, price, img, onAddToCart }) {
   const [likes, setLikes] = useState(0);
 
   return (
@@ -9,6 +9,13 @@ function MenuCard({ name, price, img }) {
       <img src={`/images/${img}`} alt={name} className="w-full aspect-square object-cover" />
       <h3 className="font-bold mt-2">{name}</h3>
       <p className="text-brand-700">{price} บาท</p>
+      <button
+        type="button"
+        onClick={onAddToCart}
+        className="mt-2 border border-brand-600 text-brand-700 px-3 py-1 hover:bg-brand-50 cursor-pointer"
+      >
+        🛒 เพิ่มลงตะกร้า
+      </button>
       <button
         type="button"
         onClick={() => setLikes(likes + 1)}
